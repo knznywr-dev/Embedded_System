@@ -78,17 +78,19 @@ export function ProgressBar({
   max = 100,
   label,
   tone = 'accent',
+  className = '',
 }: {
   value: number;
   max?: number;
   label?: string;
   tone?: 'accent' | 'success' | 'warning';
+  className?: string;
 }) {
   const safeMax = max <= 0 ? 1 : max;
   const percent = Math.max(0, Math.min(100, (value / safeMax) * 100));
   return (
     <div
-      className={`progress-bar tone-${tone}`}
+      className={`progress-bar tone-${tone} ${className}`.trim()}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={safeMax}
@@ -157,11 +159,13 @@ export function Callout({
   title,
   children,
   icon,
+  className = '',
 }: {
   tone: 'info' | 'important' | 'warning' | 'lab' | 'note';
   title?: string;
   children: ReactNode;
   icon?: Parameters<typeof Icon>[0]['name'];
+  className?: string;
 }) {
   const defaultIcon =
     tone === 'warning' || tone === 'important'
@@ -172,7 +176,7 @@ export function Callout({
           ? 'bulb'
           : 'info';
   return (
-    <div className={`callout callout-${tone}`}>
+    <div className={`callout callout-${tone} ${className}`.trim()}>
       <span className="callout-icon">
         <Icon name={icon ?? defaultIcon} size={18} />
       </span>

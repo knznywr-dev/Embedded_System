@@ -22,7 +22,7 @@ Requires Node.js 18+ (developed with Node 20). The app uses `HashRouter`, so the
 | `/#/notes` | Study Notes: all six modules, 46 sections, source pages, search within notes, mark-reviewed |
 | `/#/lab` | Concept Lab: 13 interactions labelled A–M |
 | `/#/flashcards` | Flashcards: flip, previous/next, shuffle, filters, know/review tracking |
-| `/#/quiz` | Practice Quiz: 161 grounded questions, module and mixed scopes, results and review |
+| `/#/quiz` | Practice Quiz: 161 grounded questions, module and mixed scopes, per-part practice sets for the four exam parts (I multiple choice, II identification, III computation, IV programming), results and review |
 | `/#/formulas` | Formula Practice: all 10 formulas with live calculators, validation, and substitution steps |
 | `/#/progress` | Local progress, per-module accuracy, quiz history, weak topics, missed-question queue, reset |
 

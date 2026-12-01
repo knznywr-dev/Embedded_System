@@ -11,6 +11,7 @@ import {
   SourceRef,
 } from '../components/ui';
 import { QUESTIONS } from '../data/questions';
+import { EXAM_PARTS, examPartPool, type ExamPart } from '../data/examFormat';
 import { MODULES, MODULE_MAP, type ModuleId } from '../data/modules';
 import type {
   MatchingQuestion,
@@ -391,6 +392,17 @@ export function QuizPage() {
     });
   };
 
+  const startExamPart = (part: ExamPart) => {
+    const pool = examPartPool(part, QUESTIONS);
+    if (pool.length === 0) return;
+    const picked = sampleQuestions(pool, 'mixed', Math.min(effectiveCount, pool.length), Date.now() % 2 ** 31)
+      .questions;
+    begin({
+      questions: picked,
+      config: { scope: 'mixed', count: picked.length, feedback, selfPaced },
+    });
+  };
+
   const attemptFinish = () => {
     if (!session) return;
     const unanswered = session.questions.filter(
@@ -696,6 +708,52 @@ export function QuizPage() {
               </Card>
             ) : null}
           </div>
+
+          <Card className="exam-format animate-content-reveal stagger-3">
+            <div className="card-heading">
+              <div>
+                <div className="eyebrow">Exam structure</div>
+                <h2>Practice one part at a time</h2>
+              </div>
+              <span className="muted-count">{EXAM_PARTS.length} parts</span>
+            </div>
+            <p className="muted-copy">
+              The final exam runs in four parts. Each practice set draws only from the questions
+              that match that part, and your feedback and pacing choices still apply.
+            </p>
+            <ol className="exam-part-list">
+              {EXAM_PARTS.map((part) => {
+                const poolSize = examPartPool(part, QUESTIONS).length;
+                return (
+                  <li key={part.id} className="exam-part">
+                    <span className="exam-part-roman" aria-hidden="true">
+                      {part.roman}
+                    </span>
+                    <div className="exam-part-copy">
+                      <div className="exam-part-head">
+                        <strong>
+                          Part {part.roman} · {part.title}
+                        </strong>
+                        <span className="exam-part-points">{part.points} points</span>
+                      </div>
+                      <span>{part.coverage}</span>
+                      <small>
+                        {part.note} · {poolSize} questions in the bank
+                      </small>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-small"
+                      onClick={() => startExamPart(part)}
+                      disabled={poolSize === 0}
+                    >
+                      <Icon name="play" size={14} /> Practice
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </Card>
         </div>
       </div>
     );
